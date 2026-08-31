@@ -1,26 +1,213 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #050706;
+  --foreground: #f5f7f6;
+  --muted: #8b9490;
+  --border: rgba(255, 255, 255, 0.08);
+  --green: #39ff88;
+  --green-dark: #19c765;
+  --gold: #d9b45b;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+* {
+  box-sizing: border-box;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
+}
+
+html,
+body {
+  min-height: 100%;
 }
 
 body {
-  background: var(--background);
+  margin: 0;
+  background:
+    radial-gradient(
+      circle at 15% 10%,
+      rgba(57, 255, 136, 0.06),
+      transparent 28%
+    ),
+    radial-gradient(
+      circle at 85% 20%,
+      rgba(217, 180, 91, 0.04),
+      transparent 25%
+    ),
+    var(--background);
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+::selection {
+  background: rgba(57, 255, 136, 0.25);
+  color: white;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #050706;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #202824;
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #304039;
+}
+
+.icon-container {
+  width: min(1200px, calc(100% - 40px));
+  margin-inline: auto;
+}
+
+.icon-glass {
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.025);
+  backdrop-filter: blur(18px);
+}
+
+.icon-grid {
+  background-image:
+    linear-gradient(
+      rgba(255, 255, 255, 0.025) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.025) 1px,
+      transparent 1px
+    );
+  background-size: 48px 48px;
+}
+
+.icon-glow {
+  box-shadow:
+    0 0 60px rgba(57, 255, 136, 0.08),
+    inset 0 1px rgba(255, 255, 255, 0.03);
+}
+
+.icon-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border-radius: 999px;
+  background: var(--green);
+  color: #031108;
+  padding: 12px 20px;
+  font-size: 13px;
+  font-weight: 900;
+  transition:
+    transform 180ms ease,
+    background 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.icon-button:hover {
+  transform: translateY(-2px);
+  background: #67ffa5;
+  box-shadow: 0 12px 35px rgba(57, 255, 136, 0.14);
+}
+
+.icon-button-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.035);
+  color: white;
+  padding: 12px 20px;
+  font-size: 13px;
+  font-weight: 800;
+  transition:
+    transform 180ms ease,
+    background 180ms ease,
+    border-color 180ms ease;
+}
+
+.icon-button-secondary:hover {
+  transform: translateY(-2px);
+  border-color: rgba(57, 255, 136, 0.25);
+  background: rgba(57, 255, 136, 0.06);
+}
+
+.icon-card {
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  background: rgba(255, 255, 255, 0.025);
+  transition:
+    border-color 200ms ease,
+    transform 200ms ease,
+    background 200ms ease;
+}
+
+.icon-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(57, 255, 136, 0.18);
+  background: rgba(255, 255, 255, 0.035);
+}
+
+@keyframes icon-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes icon-pulse {
+  0%,
+  100% {
+    opacity: 0.55;
+    transform: scale(1);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1.05);
+  }
+}
+
+.icon-fade-up {
+  animation: icon-fade-up 600ms ease both;
+}
+
+.icon-pulse {
+  animation: icon-pulse 2.5s ease-in-out infinite;
+}
+
+@media (max-width: 640px) {
+  .icon-container {
+    width: min(100% - 28px, 1200px);
+  }
 }
