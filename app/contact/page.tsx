@@ -98,22 +98,13 @@ function ContactPageContent() {
 
         if (error) {
           console.error(
-            "ELECTRICIAN LOAD ERROR"
-          );
-
-          console.error(
-            "MESSAGE:",
+            "ELECTRICIAN LOAD ERROR:",
             error.message
           );
 
           console.error(
             "CODE:",
             error.code
-          );
-
-          console.error(
-            "DETAILS:",
-            error.details
           );
 
           console.error(
@@ -172,13 +163,18 @@ function ContactPageContent() {
       try {
         const {
           data: { user },
-          error,
+          error: authError,
         } = await supabase.auth.getUser();
 
-        if (error) {
+        if (authError) {
           console.error(
             "AUTH CHECK ERROR:",
-            error.message
+            authError.message
+          );
+
+          console.error(
+            "CODE:",
+            authError.code
           );
         }
 
@@ -298,22 +294,13 @@ function ContactPageContent() {
 
       if (authError) {
         console.error(
-          "AUTH USER ERROR"
-        );
-
-        console.error(
-          "MESSAGE:",
+          "AUTH USER ERROR:",
           authError.message
         );
 
         console.error(
           "CODE:",
           authError.code
-        );
-
-        console.error(
-          "DETAILS:",
-          authError
         );
 
         setError(
@@ -376,7 +363,7 @@ function ContactPageContent() {
           : null;
 
       /*
-       * EXACT SERVICE_REQUESTS INSERT
+       * SERVICE REQUEST DATA
        */
 
       const requestData = {
@@ -549,6 +536,7 @@ function ContactPageContent() {
     return (
       <main className="min-h-screen bg-[#050708] px-4 py-20 text-white">
         <div className="mx-auto max-w-2xl rounded-3xl border border-white/[0.08] bg-white/[0.03] p-10 text-center">
+
           <div className="text-5xl">
             ⚡
           </div>
@@ -568,6 +556,7 @@ function ContactPageContent() {
           >
             Find Electricians
           </Link>
+
         </div>
       </main>
     );
@@ -579,11 +568,13 @@ function ContactPageContent() {
 
   return (
     <main className="min-h-screen bg-[#050708] px-4 py-12 text-white sm:px-6 lg:px-8">
+
       <div className="mx-auto max-w-5xl">
 
         {/* HEADER */}
 
         <div className="mb-8">
+
           <Link
             href={`/electricians/${electricianId}`}
             className="text-sm font-bold text-cyan-400 hover:text-emerald-400"
@@ -599,6 +590,7 @@ function ContactPageContent() {
             Tell the electrician what you need and
             they can review your request and respond.
           </p>
+
         </div>
 
         <div className="grid gap-6 lg:grid-cols-[0.8fr_1.2fr]">
@@ -609,6 +601,7 @@ function ContactPageContent() {
 
             {loadingElectrician ? (
               <div className="animate-pulse">
+
                 <div className="h-20 w-20 rounded-2xl bg-white/10" />
 
                 <div className="mt-5 h-6 w-48 rounded bg-white/10" />
@@ -616,9 +609,11 @@ function ContactPageContent() {
                 <div className="mt-3 h-4 w-32 rounded bg-white/10" />
 
                 <div className="mt-7 h-20 rounded-2xl bg-white/10" />
+
               </div>
             ) : electrician ? (
               <>
+
                 <div className="flex items-center gap-4">
 
                   <div className="h-20 w-20 overflow-hidden rounded-2xl bg-gradient-to-br from-cyan-400 to-emerald-400">
@@ -674,6 +669,7 @@ function ContactPageContent() {
                     </div>
 
                     <div className="mt-1 text-2xl font-black">
+
                       ₵
                       {Number(
                         electrician.hourly_rate
@@ -682,6 +678,7 @@ function ContactPageContent() {
                       <span className="ml-1 text-sm font-normal text-slate-600">
                         / hour
                       </span>
+
                     </div>
 
                   </div>
@@ -712,6 +709,7 @@ function ContactPageContent() {
 
                     </div>
                   )}
+
               </>
             ) : (
               <div className="text-center">
@@ -776,6 +774,7 @@ function ContactPageContent() {
               {/* SERVICE TITLE */}
 
               <div>
+
                 <label
                   htmlFor="serviceTitle"
                   className="mb-2 block text-sm font-bold text-slate-300"
@@ -794,14 +793,20 @@ function ContactPageContent() {
                     )
                   }
                   placeholder="e.g. House Wiring"
-                  disabled={submitting}
+                  disabled={
+                    submitting ||
+                    loadingUser ||
+                    !electrician
+                  }
                   className="h-14 w-full rounded-2xl border border-white/[0.08] bg-black/30 px-5 text-white outline-none transition placeholder:text-slate-700 focus:border-cyan-400/40 disabled:opacity-50"
                 />
+
               </div>
 
               {/* DESCRIPTION */}
 
               <div>
+
                 <label
                   htmlFor="description"
                   className="mb-2 block text-sm font-bold text-slate-300"
@@ -820,14 +825,20 @@ function ContactPageContent() {
                   }
                   placeholder="Tell the electrician exactly what you need..."
                   rows={6}
-                  disabled={submitting}
+                  disabled={
+                    submitting ||
+                    loadingUser ||
+                    !electrician
+                  }
                   className="w-full resize-none rounded-2xl border border-white/[0.08] bg-black/30 px-5 py-4 text-white outline-none transition placeholder:text-slate-700 focus:border-cyan-400/40 disabled:opacity-50"
                 />
+
               </div>
 
               {/* LOCATION */}
 
               <div>
+
                 <label
                   htmlFor="location"
                   className="mb-2 block text-sm font-bold text-slate-300"
@@ -846,9 +857,14 @@ function ContactPageContent() {
                     )
                   }
                   placeholder="e.g. Pokuase, Accra"
-                  disabled={submitting}
+                  disabled={
+                    submitting ||
+                    loadingUser ||
+                    !electrician
+                  }
                   className="h-14 w-full rounded-2xl border border-white/[0.08] bg-black/30 px-5 text-white outline-none transition placeholder:text-slate-700 focus:border-cyan-400/40 disabled:opacity-50"
                 />
+
               </div>
 
               {/* DATE + BUDGET */}
@@ -856,6 +872,7 @@ function ContactPageContent() {
               <div className="grid gap-5 sm:grid-cols-2">
 
                 <div>
+
                   <label
                     htmlFor="preferredDate"
                     className="mb-2 block text-sm font-bold text-slate-300"
@@ -875,12 +892,18 @@ function ContactPageContent() {
                         event.target.value
                       )
                     }
-                    disabled={submitting}
+                    disabled={
+                      submitting ||
+                      loadingUser ||
+                      !electrician
+                    }
                     className="h-14 w-full rounded-2xl border border-white/[0.08] bg-black/30 px-5 text-white outline-none focus:border-cyan-400/40 disabled:opacity-50"
                   />
+
                 </div>
 
                 <div>
+
                   <label
                     htmlFor="budget"
                     className="mb-2 block text-sm font-bold text-slate-300"
@@ -901,9 +924,14 @@ function ContactPageContent() {
                       )
                     }
                     placeholder="e.g. 1500"
-                    disabled={submitting}
+                    disabled={
+                      submitting ||
+                      loadingUser ||
+                      !electrician
+                    }
                     className="h-14 w-full rounded-2xl border border-white/[0.08] bg-black/30 px-5 text-white outline-none transition placeholder:text-slate-700 focus:border-cyan-400/40 disabled:opacity-50"
                   />
+
                 </div>
 
               </div>
@@ -920,7 +948,9 @@ function ContactPageContent() {
                 }
                 className="w-full rounded-2xl bg-gradient-to-r from-cyan-400 to-emerald-400 px-6 py-4 text-center font-black text-black shadow-lg shadow-cyan-500/10 transition hover:-translate-y-0.5 hover:shadow-cyan-500/20 disabled:cursor-not-allowed disabled:opacity-50"
               >
-                {submitting
+                {loadingUser
+                  ? "Checking Account..."
+                  : submitting
                   ? "Sending Request..."
                   : "Send Service Request →"}
               </button>
@@ -942,11 +972,10 @@ function ContactPageContent() {
 }
 
 /*
- * NEXT.JS 16 FIX
+ * NEXT.JS 16
  *
  * useSearchParams() is inside ContactPageContent.
- * The Suspense boundary prevents the production
- * prerender error on /contact.
+ * Suspense prevents the production prerender issue.
  */
 
 export default function ContactPage() {
@@ -954,8 +983,11 @@ export default function ContactPage() {
     <Suspense
       fallback={
         <main className="min-h-screen bg-[#050708] px-4 py-20 text-white">
+
           <div className="mx-auto max-w-5xl">
+
             <div className="animate-pulse">
+
               <div className="h-5 w-40 rounded bg-white/10" />
 
               <div className="mt-6 h-12 w-80 rounded bg-white/10" />
@@ -963,12 +995,17 @@ export default function ContactPage() {
               <div className="mt-3 h-5 w-[500px] max-w-full rounded bg-white/10" />
 
               <div className="mt-10 grid gap-6 lg:grid-cols-[0.8fr_1.2fr]">
+
                 <div className="h-80 rounded-3xl bg-white/[0.03]" />
 
                 <div className="h-[600px] rounded-3xl bg-white/[0.03]" />
+
               </div>
+
             </div>
+
           </div>
+
         </main>
       }
     >
